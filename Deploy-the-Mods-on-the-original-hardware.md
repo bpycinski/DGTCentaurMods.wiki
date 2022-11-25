@@ -143,11 +143,15 @@ apt install -y libopenjp2-7-dev libtiff5 libopenjp2-7
 python3 -m pip install pillow==8.3.2 pyserial spidev
 apt update
 apt full-upgrade -y
+#these are dependencies of the following deb:
+apt install ntp ssmtp libopenjp2-7-dev libtiff5 python3-pip git authbind libopenjp2-7 libbluetooth-dev bluez-tools libopenblas-dev python3-dbus python3-gi python3-gi-cairo gir1.2-gtk-3.0
+
 chmod 777 ./dgtcentaurmods_1.2.1_armhf.deb
 apt -y install ./dgtcentaurmods_1.2.1_armhf.deb
 # The Pi Zero default UART device is `ttyAMA0`, not `ttyS0`, we need to fix this
-sed -i -e 's@/dev/ttyS0@/dev/ttyAMA0@' /opt/DGTCentaurMods/board/board.py
-# if there was no errors, finally:
+# /dev/serial0 links to the available device
+sed -i -e 's@/dev/ttyS0@/dev/serial0@' /opt/DGTCentaurMods/board/board.py
+# if there were no errors, finally:
 poweroff
 ```
 
