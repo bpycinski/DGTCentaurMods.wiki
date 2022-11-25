@@ -70,7 +70,7 @@ SDX="WRITE HERE SOMETHING LIKE sdd or sdg, see above"
 BootDrive=/mnt/dgt_boot
 DGTDrive=/mnt/dgt_drive
 sudo mkdir -p "$BootDrive" && sudo mount /dev/${SDX}1 "$BootDrive"
-sudo mkdir -p "$DGTDrive" && sudo mount /dev/${SDX}1 "$DGTDrive"
+sudo mkdir -p "$DGTDrive" && sudo mount /dev/${SDX}2 "$DGTDrive"
 
 #copy all the files
 # do not append `add2firstrun.txt` file to firstrun.sh, we'll run the commands  manually below
@@ -112,7 +112,7 @@ The WiFi dongle (without bluetooth) worked out of box. It uses a `r8188eu` drive
 The other dongle (with bt) did not work initially. Someone at aliexpress wrote that this needs `rtl8821cu` driver, so I finally could do:
 ```bash
 # here, we use the first dongle, which works out of box:
-apt update && apt upgrade && apt reboot
+apt update && apt upgrade && reboot
 apt install linux-headers build-essential bc git dkms
 # find the most current link in https://github.com/morrownr/8821cu
 git clone https://github.com/morrownr/8821cu-20210118
