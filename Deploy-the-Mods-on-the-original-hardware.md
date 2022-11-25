@@ -77,11 +77,19 @@ sudo mkdir -p "$DGTDrive" && sudo mount /dev/${SDX}2 "$DGTDrive"
 # no need to copy `firstboot.py`, we'll run it manually later
 
 sudo cp -r ./home/pi/centaur "$DGTDrive"/home/pi/
-sudo cp -r ./lib "$DGTDrive"/home/pi
+sudo cp -r "$PSScriptRoot"/lib "$DGTDrive"/home/pi
 sudo cp ${DEB_FILE} "$DGTDrive"/home/pi
+
+# fix file and directory permissions
+sudo chmod +r "$DGTDrive"/home/pi/centaur
+sudo find  "$DGTDrive"/home/pi/centaur -type d -exec chmod +x "{}" ";" 
+sudo chmod +x "$DGTDrive"/home/pi/centaur/centaur
 
 # enable UART communication through GPIO 14 and GPIO 15
 echo  'enable_uart=1' | sudo tee -a ${BootDrive}/config.txt
+
+# We're done.
+sudo umount  "$DGTDrive"  "$BootDrive"
 ```
 
 ## Boot the system for the first time
@@ -107,7 +115,7 @@ sudo systemctl enable  wpa_supplicant@wlan0.service
 ```
 If you are lucky, the above commands are enough and you are connected. 
 
-The WiFi dongle (without bluetooth) worked out of box. It uses a `r8188eu` driver and its ID is `0bda:8179`.
+The WiFi dongle (without bluetooth) worked out of box. It uses a `r8188eu` driver and its ID is `0bda:8179`. Most of USB-Ethernet adapters should do the job, too.
 
 The other dongle (with bt) did not work initially. Someone at aliexpress wrote that this needs `rtl8821cu` driver, so I finally could do:
 ```bash
