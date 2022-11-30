@@ -117,7 +117,7 @@ If you are lucky, the above commands are enough and you are connected.
 
 The WiFi dongle (without bluetooth) worked out of box. It uses a `r8188eu` driver and its ID is `0bda:8179`. Most of USB-Ethernet adapters should do the job, too.
 
-The other dongle (with bt) did not work initially. Someone at aliexpress wrote that this needs `rtl8821cu` driver, so I finally could do:
+The other dongle (with bt) did not work initially. ~Someone at aliexpress wrote that this needs `rtl8821cu` driver, so I finally could do~: EDIT: these steps were sufficient only to get working wifi, I still haven't figured out, how to enable BlueTooth. Still working on it.
 ```bash
 # here, we use the first dongle, which works out of box:
 apt update && apt upgrade && reboot
